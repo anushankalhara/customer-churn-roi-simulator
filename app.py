@@ -63,3 +63,7 @@ st.dataframe(
     targeted.sort_values("expected_saved_value", ascending=False)[display_cols].head(25),
     use_container_width=True,
 )
+st.subheader("Top High-Risk Customers by Expected Saved Value")
+top_customers = targeted.sort_values("expected_saved_value", ascending=False).head(10)
+chart_data = top_customers.set_index("customerID")["expected_saved_value"]
+st.bar_chart(chart_data)
